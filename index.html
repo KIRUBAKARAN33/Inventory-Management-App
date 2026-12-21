@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockFlow | Inventory Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">S</span><span>stock<span class="brand-light">flow</span></span></a>
+      <p class="nav-label">WORKSPACE</p>
+      <a class="nav-item active" href="#dashboard"><span>▦</span> Overview</a>
+      <a class="nav-item" href="#inventory"><span>▤</span> Inventory</a>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><strong>Keep stock in check</strong><p>Track products and stay on top of your inventory.</p></div>
+        <div class="profile"><div class="avatar">KR</div><div><strong>Admin User</strong><small>Store manager</small></div><span class="profile-dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">MONDAY, YOUR WORKSPACE</p><h1>Inventory overview</h1></div>
+        <div class="top-actions"><span class="live-dot"></span><span class="top-status">All changes saved</span><button class="primary-btn" id="addTopBtn">＋ Add product</button></div>
+      </header>
+
+      <section class="welcome-row" id="dashboard">
+        <div><h2>Good to see you <span>👋</span></h2><p>Here’s what’s happening with your store today.</p></div>
+        <div class="date-chip">◷ &nbsp; Live inventory</div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Total products</span><span class="stat-icon purple">▤</span></div><strong id="totalProducts">0</strong><small>Unique items in your store</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Total units</span><span class="stat-icon blue">▦</span></div><strong id="totalUnits">0</strong><small>Across all products</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Inventory value</span><span class="stat-icon green">₹</span></div><strong id="inventoryValue">₹0</strong><small>Based on current quantity</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Low stock items</span><span class="stat-icon orange">!</span></div><strong id="lowStock">0</strong><small>Products with 5 or fewer units</small></article>
+      </section>
+
+      <section class="inventory-panel" id="inventory">
+        <div class="panel-heading"><div><h2>Product inventory</h2><p>Manage, search and update your stock in one place.</p></div><button class="outline-btn" id="exportBtn">⇩ Export CSV</button></div>
+        <div class="toolbar"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search by product name or code..."></label><select id="stockFilter" aria-label="Filter stock"><option value="all">All stock levels</option><option value="low">Low stock</option><option value="healthy">Healthy stock</option><option value="out">Out of stock</option></select><select id="sortSelect" aria-label="Sort products"><option value="name">Sort: Name</option><option value="price-high">Price: High to low</option><option value="price-low">Price: Low to high</option><option value="quantity">Quantity: Low to high</option></select></div>
+        <div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>PRODUCT CODE</th><th>UNIT PRICE</th><th>QUANTITY</th><th>STOCK STATUS</th><th class="action-heading">ACTIONS</th></tr></thead><tbody id="inventoryBody"></tbody></table></div>
+        <div class="empty-state" id="emptyState" hidden><div>⌕</div><strong>No products found</strong><p>Try another search or add a new product.</p></div>
+        <div class="table-footer"><span id="showingText">Showing 0 products</span><span>StockFlow Inventory</span></div>
+      </section>
+      <footer>© 2026 StockFlow · Simple inventory, smarter decisions.</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><p class="eyebrow">PRODUCT DETAILS</p><h2 id="modalTitle">Add a product</h2></div><button class="close-btn" id="closeModal" aria-label="Close">×</button></div>
+      <form id="productForm">
+        <input type="hidden" id="editId">
+        <label>Product name<input id="productName" required maxlength="60" placeholder="e.g. Wireless Mouse"></label>
+        <label>Product code<input id="productCode" required maxlength="20" placeholder="e.g. P106"></label>
+        <div class="form-row"><label>Unit price (₹)<input id="productPrice" type="number" min="0" step="0.01" required placeholder="0.00"></label><label>Quantity<input id="productQuantity" type="number" min="0" step="1" required placeholder="0"></label></div>
+        <p class="form-note">Tip: products with 5 or fewer units will be marked as low stock.</p>
+        <div class="modal-actions"><button type="button" class="outline-btn" id="cancelBtn">Cancel</button><button type="submit" class="primary-btn">Save product</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
